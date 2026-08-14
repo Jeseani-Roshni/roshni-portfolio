@@ -3,13 +3,27 @@ import SectionTitle from "../UI/SectionTitle";
 import MagneticButton from "../UI/MagneticButton";
 import useGsap from "../../hooks/useGsap";
 import { animateSection } from "../../animations/scrollAnimations";
-import { Mail, MapPin, Phone, Send, CheckCircle2, Globe, Share2, ExternalLink } from "lucide-react";
+import {
+  Mail,
+  MapPin,
+  Phone,
+  Send,
+  CheckCircle2,
+  Globe,
+  Share2,
+  ExternalLink,
+} from "lucide-react";
 import "./Contact.css";
 
 export const Contact = () => {
   const sectionRef = useRef(null);
   const [formSubmitted, setFormSubmitted] = useState(false);
-  const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
 
   useGsap(() => {
     animateSection(sectionRef);
@@ -17,11 +31,34 @@ export const Contact = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
     if (!formData.name || !formData.email || !formData.message) return;
+
+    const subject =
+      formData.subject || `Portfolio Contact from ${formData.name}`;
+
+    const body = `Name: ${formData.name}
+Email: ${formData.email}
+
+Message:
+${formData.message}`;
+
+    const mailtoLink = `mailto:rjeswani169@gmail.com?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+
+    window.location.href = mailtoLink;
+
     setFormSubmitted(true);
+
     setTimeout(() => {
       setFormSubmitted(false);
-      setFormData({ name: "", email: "", subject: "", message: "" });
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+      });
     }, 4000);
   };
 
@@ -52,9 +89,14 @@ export const Contact = () => {
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-black text-slate-300 uppercase">Email Address</p>
-                    <a href="mailto:roshni@example.com" className="text-base font-bold text-white hover:text-[#ffe600] transition-colors">
-                      roshnijeswani169@gmail.cpm
+                    <p className="text-xs font-black text-slate-300 uppercase">
+                      Email Address
+                    </p>
+                    <a
+                      href="mailto:rjeswani169@gmail.com"
+                      className="text-base font-bold text-white hover:text-[#ffe600] transition-colors"
+                    >
+                      rjeswani169@gmail.com
                     </a>
                   </div>
                 </div>
@@ -64,7 +106,9 @@ export const Contact = () => {
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-black text-slate-300 uppercase">Current Location</p>
+                    <p className="text-xs font-black text-slate-300 uppercase">
+                      Current Location
+                    </p>
                     <p className="text-base font-bold text-white">
                       Kolhapur, Maharashtra, India
                     </p>
@@ -76,7 +120,9 @@ export const Contact = () => {
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-black text-slate-300 uppercase">Institutional Campus</p>
+                    <p className="text-xs font-black text-slate-300 uppercase">
+                      Institutional Campus
+                    </p>
                     <p className="text-base font-bold text-white">
                       Sanjay Ghodawat University
                     </p>
@@ -98,6 +144,7 @@ export const Contact = () => {
                   >
                     <Globe className="w-4 h-4" /> LinkedIn
                   </a>
+
                   {/* <a
                     href="https://github.com"
                     target="_blank"
@@ -106,6 +153,7 @@ export const Contact = () => {
                   >
                     <ExternalLink className="w-4 h-4" /> GitHub
                   </a>
+
                   <a
                     href="https://dribbble.com"
                     target="_blank"
@@ -127,24 +175,38 @@ export const Contact = () => {
                   <div className="w-16 h-16 rounded-full bg-[#ffe600] border-2 border-black text-[#0a0a0c] flex items-center justify-center mx-auto animate-bounce shadow-[3px_3px_0px_0px_#0a0a0c]">
                     <CheckCircle2 className="w-8 h-8 text-black" />
                   </div>
-                  <h4 className="text-2xl font-extrabold text-white font-serif">Message Sent Successfully!</h4>
+
+                  <h4 className="text-2xl font-extrabold text-white font-serif">
+                    Message Sent Successfully!
+                  </h4>
+
                   <p className="text-slate-300 text-sm max-w-md mx-auto">
-                    Thank you for reaching out, Roshni will respond to your query shortly.
+                    Thank you for reaching out, Roshni will respond to your
+                    query shortly.
                   </p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6 text-left">
+                <form
+                  onSubmit={handleSubmit}
+                  className="space-y-6 text-left"
+                >
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
                       <label className="block text-xs font-black text-slate-300 uppercase tracking-wider mb-2">
                         Your Name *
                       </label>
+
                       <input
                         type="text"
                         required
                         placeholder="John Doe"
                         value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            name: e.target.value,
+                          })
+                        }
                         className="w-full px-4 py-3 rounded-2xl bg-[#232736] border-2 border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-[#ffe600] transition-all"
                       />
                     </div>
@@ -153,12 +215,18 @@ export const Contact = () => {
                       <label className="block text-xs font-black text-slate-300 uppercase tracking-wider mb-2">
                         Email Address *
                       </label>
+
                       <input
                         type="email"
                         required
                         placeholder="john@example.com"
                         value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            email: e.target.value,
+                          })
+                        }
                         className="w-full px-4 py-3 rounded-2xl bg-[#232736] border-2 border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-[#ffe600] transition-all"
                       />
                     </div>
@@ -168,11 +236,17 @@ export const Contact = () => {
                     <label className="block text-xs font-black text-slate-300 uppercase tracking-wider mb-2">
                       Subject
                     </label>
+
                     <input
                       type="text"
                       placeholder="Project Inquiry / Graphic Design Job"
                       value={formData.subject}
-                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          subject: e.target.value,
+                        })
+                      }
                       className="w-full px-4 py-3 rounded-2xl bg-[#232736] border-2 border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-[#ffe600] transition-all"
                     />
                   </div>
@@ -181,12 +255,18 @@ export const Contact = () => {
                     <label className="block text-xs font-black text-slate-300 uppercase tracking-wider mb-2">
                       Your Message *
                     </label>
+
                     <textarea
                       rows={5}
                       required
                       placeholder="Describe your design or development requirement..."
                       value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          message: e.target.value,
+                        })
+                      }
                       className="w-full px-4 py-3 rounded-2xl bg-[#232736] border-2 border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-[#ffe600] transition-all resize-none"
                     />
                   </div>
