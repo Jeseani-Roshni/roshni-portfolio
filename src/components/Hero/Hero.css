@@ -1,0 +1,4 @@
+/* Hero specific animation classes and styling */
+.hero-glow {
+  box-shadow: 0 0 50px rgba(69, 243, 255, 0.2);
+}

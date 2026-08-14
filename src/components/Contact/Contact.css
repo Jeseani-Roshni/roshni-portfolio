@@ -1,0 +1,5 @@
+/* Contact section styles */
+.contact-input-focus:focus {
+  border-color: #45f3ff;
+  box-shadow: 0 0 15px rgba(69, 243, 255, 0.2);
+}

@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+    --font-serif: 'Syne', sans-serif;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-hand: 'Caveat', cursive;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #161822;
+    color: #e2e8f0;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #161822;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* Page Card Container Effect */
+.page-container {
+  background: #1e212d;
+  border: 2px solid #2d3345;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 230, 0, 0.1);
+  border-radius: 1.5rem;
+}
+
+.page-card {
+  background: #232736;
+  border: 2px solid #33394c;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.page-card:hover {
+  border-color: #ffe600;
+  box-shadow: 6px 6px 0px 0px #ffe600;
+  transform: translate(-3px, -3px);
+}
+
+/* Yellow Highlighted Badge & Fun Typography */
+.fun-yellow-badge {
+  background-color: #ffe600;
+  color: #0a0a0c;
+  font-weight: 800;
+  border: 2px solid #0a0a0c;
+  box-shadow: 3px 3px 0px 0px #0a0a0c;
+}
+
+.fun-handwriting {
+  font-family: 'Caveat', cursive;
+  color: #ffe600;
+}
+
+/* Custom Yellow Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #161822;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #33394c;
+  border-radius: 5px;
+  border: 2px solid #161822;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ffe600;
+}
