@@ -23,7 +23,7 @@ export const Experience = () => {
         <SectionTitle
           eyebrow="CAREER JOURNEY"
           title="Work Experience"
-          subtitle="2 years of dedicated visual graphic design at Bharati Vidyapeeth alongside freelance UI/UX projects."
+          subtitle="2 years of dedicated visual graphic design at Bharati Vidyapeeth."
         />
 
         <div className="space-y-6 mt-12">
